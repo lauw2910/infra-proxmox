@@ -1,4 +1,4 @@
-Resource "proxmox_lxc" "routeur" {
+resource "proxmox_lxc" "routeur" {
   target_node  = var.node
   hostname     = "Routeur"
   vmid         = 300
@@ -32,17 +32,6 @@ Resource "proxmox_lxc" "routeur" {
     bridge = "VERT"
     ip     = "192.168.10.254/24"
   }
-
-  start = true
-provisioner "local-exec" {
-  command = <<EOT
-    pct exec ${self.vmid} -- apk update
-    pct exec ${self.vmid} -- apk add iptables
-    pct exec ${self.vmid} -- sh -c "printf 'auto eth0\niface eth0 inet dhcp\n\nauto eth1\nif>
-    pct exec ${self.vmid} -- sh -c "echo 1 > /proc/sys/net/ipv4/ip_forward"
-    pct exec ${self.vmid} -- iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
-  EOT
-}
 
 }
 
