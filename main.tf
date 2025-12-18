@@ -9,6 +9,7 @@ resource "proxmox_lxc" "routeur" {
   cores        = 1
   memory       = 128
   swap         = 0
+  start	       = true
 
   rootfs {
     storage = var.storage
