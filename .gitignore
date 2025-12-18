@@ -1,0 +1,11 @@
+# Ne pas suivre les secrets
+terraform.tfvars
+*.tfvars
+
+# Ne pas suivre les fichiers d'état (peuvent contenir des secrets)
+*.tfstate
+*.tfstate.backup
+
+# Ne pas suivre les dossiers de téléchargement
+.terraform/
+.opentofu/
